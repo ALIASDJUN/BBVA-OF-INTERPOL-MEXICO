@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBVA México</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Benton Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #004481;
+            padding: 24px 20px 32px;
+            color: white;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .back-btn.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .menu-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+        }
+
+        .account-info {
+            margin-bottom: 20px;
+        }
+
+        .account-label {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
+
+        .account-number {
+            font-size: 15px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .balance-section {
+            margin-top: 16px;
+        }
+
+        .balance-label {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 400;
+        }
+
+        .eye-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+            padding: 4px;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 300;
+            margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+
+        .balance-currency {
+            font-size: 13px;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .notification {
+            background: #e8f4fd;
+            border-left: 4px solid #004481;
+            padding: 16px 18px;
+            margin: 0;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .notification-icon {
+            background: #004481;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .notification-text {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: #004481;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .notification-message {
+            color: #1565c0;
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+
+        .notification-amount {
+            font-weight: 700;
+            color: #1a7d3e;
+        }
+
+        .main-content {
+            padding: 24px 20px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 16px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            border-color: #004481;
+            background: #f8f9fa;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .action-icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #f0f7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-icon {
+            width: 20px;
+            height: 20px;
+            position: relative;
+        }
+
+        .icon-send::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 2px;
+            background: #004481;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .icon-send::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid #004481;
+            border-right: 2px solid #004481;
+            top: 4px;
+            right: 0;
+            transform: rotate(45deg);
+        }
+
+        .action-label {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .transactions-section {
+            margin-top: 8px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        .transaction-item {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .transaction-item:hover {
+            background: #fafafa;
+            border-color: #d0d0d0;
+        }
+
+        .transaction-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .transaction-icon::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 14px;
+            background: #2e7d32;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .transaction-icon::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-left: 2px solid #2e7d32;
+            border-bottom: 2px solid #2e7d32;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%) rotate(135deg);
+        }
+
+        .transaction-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .transaction-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .transaction-date {
+            font-size: 12.5px;
+            color: #757575;
+        }
+
+        .transaction-amount {
+            font-size: 17px;
+            font-weight: 600;
+            color: #2e7d32;
+            white-space: nowrap;
+        }
+
+        .form-section {
+            padding: 24px 20px;
+        }
+
+        .send-header {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #d0d0d0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.2s;
+            background: white;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #004481;
+            background: #fafafa;
+        }
+
+        .bank-list {
+            max-height: 320px;
+            overflow-y: auto;
+            border: 1.5px solid #d0d0d0;
+            border-radius: 8px;
+            margin-top: 8px;
+            background: white;
+        }
+
+        .bank-item {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .bank-item:last-child {
+            border-bottom: none;
+        }
+
+        .bank-item:hover {
+            background: #f8f9fa;
+        }
+
+        .bank-item:active {
+            background: #e8e8e8;
+        }
+
+        .bank-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .bank-name {
+            font-weight: 500;
+            color: #333;
+            font-size: 14.5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #004481;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .submit-btn:disabled {
+            background: #b0b0b0;
+            cursor: not-allowed;
+        }
+
+        .error-alert {
+            background: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 14px 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-icon {
+            color: #d32f2f;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .error-text {
+            color: #c62828;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 430px) {
+            .container {
+                border-radius: 0;
+                max-width: 100%;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" id="backBtn" onclick="goBack()">&#8592;</button>
+                <div class="logo">BBVA</div>
+                <button class="menu-btn">&#8942;</button>
+            </div>
+            
+            <div id="balanceSection">
+                <div class="account-info">
+                    <div class="account-label">Cuenta</div>
+                    <div class="account-number">**** **** **** 4287</div>
+                </div>
+                
+                <div class="balance-section">
+                    <div class="balance-label">
+                        <span>Saldo disponible</span>
+                        <button class="eye-btn" onclick="toggleBalance()">
+                        </button>
+                    </div>
+                    <div class="balance-amount" id="balanceAmount">$150,000.00</div>
+                    <div class="balance-currency">MXN</div>
+                </div>
+            </div>
+
+            <div class="hidden" id="sendHeader">
+                <h2 class="send-header">Enviar dinero</h2>
+            </div>
+        </div>
+
+        <div class="notification">
+            <div class="notification-content">
+                <div class="notification-icon">i</div>
+                <div class="notification-text">
+                    <div class="notification-title">Notificación Importante</div>
+                    <div class="notification-message">
+                        Monto de reembolso destinado al señor <strong>Juan Carlos Llamas Reynosos</strong>: 
+                        <span class="notification-amount">$1,700.00 MXN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <div class="quick-actions">
+                <button class="action-btn" onclick="showSendForm()">
+                    <div class="action-icon-wrapper">
+                        <div class="action-icon icon-send"></div>
+                    </div>
+                    <div class="action-label">Enviar</div>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon-wrapper">
+                        <div class="action-icon"></div>
+                    </div>
+                    <div class="action-label">Pagar</div>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon-wrapper">
+                        <div class="action-icon"></div>
+                    </div>
+                    <div class="action-label">Recargar</div>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon-wrapper">
+                        <div class="action-icon"></div>
+                    </div>
+                    <div class="action-label">Más</div>
+                </button>
+            </div>
+
+            <div class="transactions-section">
+                <h3 class="section-title">Movimientos</h3>
+                
+                <div class="transaction-item">
+                    <div class="transaction-icon"></div>
+                    <div class="transaction-info">
+                        <div class="transaction-title">Transferencia SPEI</div>
+                        <div class="transaction-date">01 Oct 2025, 14:32</div>
+                    </div>
+                    <div class="transaction-amount">+$100,000.00</div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="transaction-icon"></div>
+                    <div class="transaction-info">
+                        <div class="transaction-title">Transferencia SPEI</div>
+                        <div class="transaction-date">30 Sep 2025, 10:15</div>
+                    </div>
+                    <div class="transaction-amount">+$5,000.00</div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="transaction-icon"></div>
+                    <div class="transaction-info">
+                        <div class="transaction-title">Transferencia SPEI</div>
+                        <div class="transaction-date">28 Sep 2025, 16:48</div>
+                    </div>
+                    <div class="transaction-amount">+$45,000.00</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section hidden" id="sendForm">
+            <div id="errorMessage" class="error-alert hidden">
+                <div class="error-icon">!</div>
+                <div class="error-text">
+                    <strong>Error:</strong> No se puede procesar la transferencia en este momento. Intente más tarde.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Banco destino</label>
+                <input type="text" class="form-input" id="bankInput" placeholder="Seleccionar banco" readonly onclick="toggleBankList()" style="cursor: pointer;">
+                <div id="bankList" class="bank-list hidden"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Monto</label>
+                <input type="number" class="form-input" id="amountInput" placeholder="$0.00">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">CLABE interbancaria</label>
+                <input type="text" class="form-input" id="clabeInput" placeholder="18 dígitos" maxlength="18">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Concepto (opcional)</label>
+                <input type="text" class="form-input" placeholder="Ej. Pago de servicios">
+            </div>
+
+            <button class="submit-btn" onclick="showError()">Enviar dinero</button>
+        </div>
+    </div>
+
+    <script>
+        const banks = [
+            { name: "BBVA México", color: "#004481" },
+            { name: "Citibanamex", color: "#0061a8" },
+            { name: "Santander", color: "#ec0000" },
+            { name: "HSBC", color: "#db0011" },
+            { name: "Banorte", color: "#d10000" },
+            { name: "Scotiabank", color: "#ec111a" },
+            { name: "Inbursa", color: "#002d72" },
+            { name: "Banco Azteca", color: "#008f39" },
+            { name: "BanCoppel", color: "#005baa" }
+        ];
+
+        let balanceVisible = true;
+
+        function toggleBalance() {
+            balanceVisible = !balanceVisible;
+            var balanceAmount = document.getElementById('balanceAmount');
+            
+            if (balanceVisible) {
+                balanceAmount.textContent = '$150,000.00';
+            } else {
+                balanceAmount.textContent = '••••••';
+            }
+        }
+
+        function showSendForm() {
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('sendForm').classList.remove('hidden');
+            document.getElementById('balanceSection').classList.add('hidden');
+            document.getElementById('sendHeader').classList.remove('hidden');
+            document.getElementById('backBtn').classList.add('active');
+        }
+
+        function goBack() {
+            document.getElementById('mainContent').classList.remove('hidden');
+            document.getElementById('sendForm').classList.add('hidden');
+            document.getElementById('balanceSection').classList.remove('hidden');
+            document.getElementById('sendHeader').classList.add('hidden');
+            document.getElementById('backBtn').classList.remove('active');
+        }
+
+        function toggleBankList() {
+            const bankList = document.getElementById('bankList');
+            bankList.classList.toggle('hidden');
+            
+            if (!bankList.classList.contains('hidden') && bankList.innerHTML === '') {
+                banks.forEach(bank => {
+                    const bankItem = document.createElement('div');
+                    bankItem.className = 'bank-item';
+                    bankItem.innerHTML = `
+                        <div class="bank-logo" style="background: ${bank.color}">${bank.name.substring(0,3).toUpperCase()}</div>
+                        <div class="bank-name">${bank.name}</div>
+                    `;
+                    bankItem.onclick = () => selectBank(bank);
+                    bankList.appendChild(bankItem);
+                });
+            }
+        }
+
+        function selectBank(bank) {
+            document.getElementById('bankInput').value = bank.name;
+            document.getElementById('bankList').classList.add('hidden');
+        }
+
+        function showError() {
+            document.getElementById('errorMessage').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
